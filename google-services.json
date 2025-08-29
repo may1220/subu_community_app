@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "199763765321",
+    "project_id": "subuu-community",
+    "storage_bucket": "subuu-community.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:199763765321:android:d44eb50d914068068e3798",
+        "android_client_info": {
+          "package_name": "com.tunyat.subuu.community"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4zpIVLAcR0WC6zrsmZcylRotErfKBnEo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:199763765321:android:2f735fe037ad71ca8e3798",
+        "android_client_info": {
+          "package_name": "com.tunyat.subuu.community.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4zpIVLAcR0WC6zrsmZcylRotErfKBnEo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:199763765321:android:58bec95b485ad7cc8e3798",
+        "android_client_info": {
+          "package_name": "com.tunyat.subuu.community.staging"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4zpIVLAcR0WC6zrsmZcylRotErfKBnEo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
