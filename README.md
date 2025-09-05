@@ -1,44 +1,16 @@
-# SuBuu Community
+# committee_app_new
 
+A new Flutter project.
 
-## Build bundle
-### Upload to playstore with `--flavor prod`
+## Getting Started
 
-### Dev
-```
-flutter build appbundle --target-platform android-arm,android-arm64,android-x64 --flavor dev -t lib/main_dev.dart
-```
-### Staging
-```
-flutter build appbundle --target-platform android-arm,android-arm64,android-x64 --flavor staging -t lib/main_staging.dart
-```
-### Production
-```
-flutter build appbundle --target-platform android-arm,android-arm64,android-x64 --flavor prod -t lib/main_prod.dart
-```
+This project is a starting point for a Flutter application.
 
-## Build release apk
-### Dev
-```
-flutter build apk --split-per-abi --flavor dev -t lib/main_dev.dart
-```
-### Staging
-```
-flutter build apk --split-per-abi --flavor staging -t lib/main_staging.dart
-```
-### Prod
-```
-flutter build apk --split-per-abi --flavor prod -t lib/main_prod.dart
-```
+A few resources to get you started if this is your first Flutter project:
 
+- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
 
-## Easy Localization
-```
-flutter pub run easy_localization:generate -S "assets/lang" -O "lib/lang"
-```
-```
-flutter pub run easy_localization:generate -S "assets/lang" -O "lib/lang" -o locale_keys.g.dart -f keys
-```
-
-## version check
-adb shell dumpsys package com.tunyat.subuu.community | findstr version
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.

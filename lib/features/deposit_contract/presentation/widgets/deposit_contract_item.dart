@@ -28,9 +28,7 @@ class DepositContractItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             onTap: () {
               context.goNamed(APP_PAGE.depositContractDetail.toName,
-                  queryParameters: {
-                    'deposit_id': depositContract.id.toString()
-                  });
+                  pathParameters: {'deposit_id': depositContract.id.toString()});
             },
             child: VShopCustomPadding(
               child: Stack(

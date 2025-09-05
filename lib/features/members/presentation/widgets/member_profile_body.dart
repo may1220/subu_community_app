@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:full_screen_image/full_screen_image.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:vshop/core/extension/currency_format.dart';
 import 'package:vshop/core/extension/string_extension.dart';
@@ -102,56 +101,29 @@ class ProfileBodyWidget extends StatelessWidget {
                                 height: 25,
                                 child: ElevatedButton(
                                     onPressed: () async {
-                                      await showPickImageDialog(context,
-                                          ((imageSource) async {
-                                        try {
-                                          ImagePicker _picker = ImagePicker();
-                                          final XFile? pickedFile =
-                                              await _picker.pickImage(
-                                                  source: imageSource,
-                                                  imageQuality: 50);
+                                      // await showPickImageDialog(context,
+                                      //     ((imageSource) async {
+                                      //   try {
+                                      //     ImagePicker _picker = ImagePicker();
+                                      //     final XFile? pickedFile =
+                                      //         await _picker.pickImage(
+                                      //             source: imageSource,
+                                      //             imageQuality: 50);
 
-                                          if (pickedFile != null) {
-                                            CroppedFile? croppedFile =
-                                                await ImageCropper().cropImage(
-                                              sourcePath: pickedFile.path,
-                                              aspectRatio:
-                                                  const CropAspectRatio(
-                                                      ratioX: 1, ratioY: 1),
-                                              compressFormat:
-                                                  ImageCompressFormat.jpg,
-                                              compressQuality: 50,
-                                              uiSettings: [
-                                                AndroidUiSettings(
-                                                    toolbarTitle: 'Crop',
-                                                    initAspectRatio:
-                                                        CropAspectRatioPreset
-                                                            .square,
-                                                    lockAspectRatio: true),
-                                                IOSUiSettings(
-                                                  rotateButtonsHidden: true,
-                                                  minimumAspectRatio: 1.0,
-                                                ),
-                                                WebUiSettings(
-                                                  context: context,
-                                                ),
-                                              ],
-                                            );
-                                            if (croppedFile != null) {
-                                              if (!context.mounted) {
-                                                return;
-                                              }
-                                              context
-                                                  .read<ProfileUploadCubit>()
-                                                  .uploadImage(croppedFile,
-                                                      memberProfile.id);
-                                            }
-                                          }
-                                          debugPrint('${pickedFile?.path}');
-                                        } catch (e) {
-                                          debugPrint('$e');
-                                        }
-                                      }));
+                                      //   if (pickedFile != null) {
+                                      //     if (!context.mounted) {
+                                      //       return;
+                                      //     }
+                                      //     // context
+                                      //     //     .read<ProfileUploadCubit>()
+                                      //     //     .uploadImage(pickedFile,
+                                      //     //         memberProfile.id);
+                                      //   }
+                                      //   debugPrint('${pickedFile?.path}');
+                                      // } catch (e) {
+                                      //   debugPrint('$e');
+                                      // }
+                                      // }));
                                     },
                                     child: Text(memberProfile.profileImage == ''
                                         ? 'Upload'

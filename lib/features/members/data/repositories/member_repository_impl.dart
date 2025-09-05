@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:hive/hive.dart';
-import 'package:image_cropper/image_cropper.dart';
+// import 'package:image_cropper/image_cropper.dart';
 import 'package:injectable/injectable.dart';
 import 'package:vshop/core/error/exception.dart';
 import 'package:vshop/core/utils/helper/cryptom.dart';
@@ -119,23 +119,23 @@ class MemberRepositoryImpl implements MemberRepository {
     }
   }
 
-  @override
-  Future<Either<Failure, MemberProfileUploadModel>> uploadImage(
-      CroppedFile file, String memberId) async {
-    try {
-      var connected = await getIt<NetworkConnection>().isConnected;
-      if (connected) {
-        var response = await memberDatasource.uploadImage(file, memberId);
+  // @override
+  // Future<Either<Failure, MemberProfileUploadModel>> uploadImage(
+  //     CroppedFile file, String memberId) async {
+  //   try {
+  //     var connected = await getIt<NetworkConnection>().isConnected;
+  //     if (connected) {
+  //       var response = await memberDatasource.uploadImage(file, memberId);
 
-        return Right(response);
-      } else {
-        return const Left(
-            ConnectionFailure('Check network connections', 'no internet!'));
-      }
-    } on DioException catch (e) {
-      return Left(DioExceptions.fromDioError(e).failure);
-    }
-  }
+  //       return Right(response);
+  //     } else {
+  //       return const Left(
+  //           ConnectionFailure('Check network connections', 'no internet!'));
+  //     }
+  //   } on DioException catch (e) {
+  //     return Left(DioExceptions.fromDioError(e).failure);
+  //   }
+  // }
 
   @override
   Future<Either<Failure, MemberChangePhoneResponse>> changeMemberPhone(

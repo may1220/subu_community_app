@@ -53,10 +53,10 @@ final GoRouter appRouter = GoRouter(
   initialLocation: APP_PAGE.splash.toPath,
   refreshListenable: GoRouterRefreshStream(getIt<UserTokenCubit>().stream),
   redirect: (context, state) {
-    debugPrint('in route ${state.matchedLocation}');
-    if (state.matchedLocation == APP_PAGE.forgotPin.toPath ||
-        state.matchedLocation == APP_PAGE.checkPhoneForForgotPin.toPath ||
-        state.matchedLocation == APP_PAGE.changePin.toPath) {
+    debugPrint('in route ${state.uri.toString()}');
+    if (state.uri.toString() == APP_PAGE.forgotPin.toPath ||
+        state.uri.toString() == APP_PAGE.checkPhoneForForgotPin.toPath ||
+        state.uri.toString() == APP_PAGE.changePin.toPath) {
       return null;
     }
     debugPrint('${getIt<UserTokenCubit>().state}');
@@ -80,11 +80,8 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
         name: APP_PAGE.home.toName,
         path: APP_PAGE.home.toPath,
-        pageBuilder: (context, state) => NoTransitionPage(
-                child: RootLayout(
-              location: state.uri.toString(),
-              child: const HomePage(),
-            )),
+        pageBuilder: (context, state) =>
+            const NoTransitionPage(child: RootLayout(child: HomePage())),
         routes: [
           GoRoute(
             path: 'transactions-lists',

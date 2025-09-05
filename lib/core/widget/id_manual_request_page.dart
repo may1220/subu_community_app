@@ -42,7 +42,7 @@ class IdManualRequestPage extends StatelessWidget {
 
                         context.pushReplacementNamed(
                             APP_PAGE.memberProfile.toName,
-                            queryParameters: {'id': controller.text.trim()});
+                            pathParameters: {'id': controller.text.trim()});
                       }
                     },
                     name: 'Continue'),

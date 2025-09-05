@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart' as go;
 import 'package:go_router/go_router.dart';
 import 'package:vshop/core/utils/util.dart';
 import 'package:vshop/lang/locale_keys.g.dart';
@@ -8,10 +7,8 @@ import '../widgets/adaptive_navigation.dart';
 
 class RootLayout extends StatelessWidget {
   final Widget child;
-  final String location;
   const RootLayout({
     required this.child,
-    this.location = '',
     Key? key,
   }) : super(key: key);
 
@@ -51,7 +48,7 @@ class RootLayout extends StatelessWidget {
 
     void onSelected(int index) {
       final destination = destinationsList[index];
-      go.GoRouter.of(context).go(destination.route);
+      GoRouter.of(context).go(destination.route);
     }
 
     int _locationToTabIndex(String location) {
@@ -69,7 +66,7 @@ class RootLayout extends StatelessWidget {
                 label: e.label,
               ))
           .toList(),
-      selectedIndex: _locationToTabIndex(location),
+      selectedIndex: _locationToTabIndex(GoRouterState.of(context).uri.toString()),
       onDestinationSelected: onSelected,
       child: child,
     );

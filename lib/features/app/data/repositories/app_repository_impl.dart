@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:vshop/core/error/exception.dart';
@@ -23,6 +24,7 @@ class AppRepositoryImpl implements AppRepository {
   Future<Either<Failure, VersionUpdate>> getVersionStatus() async {
     try {
       var connected = await getIt<NetworkConnection>().isConnected;
+      print(" connected: ************* $connected");
       if (connected) {
         VersionUpdateModel versionUpdateModel =
             await datasource.getVersionStatus();
@@ -39,6 +41,7 @@ class AppRepositoryImpl implements AppRepository {
 
         return Right(versionUpdate);
       } else {
+        debugPrint("no internet #####################");
         return const Left(
             ConnectionFailure('Check network connections', 'no internet!'));
       }

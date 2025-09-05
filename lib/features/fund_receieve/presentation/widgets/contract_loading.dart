@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ContractLoadingWidget extends StatelessWidget {
   const ContractLoadingWidget({
@@ -8,12 +8,14 @@ class ContractLoadingWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SkeletonAvatar(
-      style: SkeletonAvatarStyle(
-          height: 541,
-          width: 341,
-          shape: BoxShape.rectangle,
-          borderRadius: BorderRadius.all(Radius.circular(16))),
+    return Skeletonizer(
+      child: Container(
+        height: 541,
+        width: 341,
+        decoration: const BoxDecoration(
+          borderRadius: BorderRadius.all(Radius.circular(16)),
+        ),
+      ),
     );
   }
 }

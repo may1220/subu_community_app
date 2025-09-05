@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:image_cropper/image_cropper.dart';
+// import 'package:image_cropper/image_cropper.dart';
 import 'package:vshop/core/error/failure.dart';
 import 'package:vshop/features/members/data/models/member_change_phone_response.dart';
 import 'package:vshop/features/members/data/models/member_change_pin_response.dart';
@@ -18,8 +18,8 @@ abstract class MemberRepository {
   Future<Either<Failure, MemberProfile>> getmemberProfile(String memberId);
   Future<Either<Failure, MemberChangePINResponse>> changeMemberPIN(
       MemberChangePINRequest changePINRequest, String memberId);
-  Future<Either<Failure, MemberProfileUploadModel>> uploadImage(
-      CroppedFile file, String memberId);
+  // Future<Either<Failure, MemberProfileUploadModel>> uploadImage(
+  //     CroppedFile file, String memberId);
 
   Future<Either<Failure, MemberChangePhoneResponse>> changeMemberPhone(
       MemberChangePhoneRequest memberRequest, String memberId);

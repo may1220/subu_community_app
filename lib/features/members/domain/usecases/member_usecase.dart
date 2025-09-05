@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
-import 'package:image_cropper/image_cropper.dart';
+// import 'package:image_cropper/image_cropper.dart';
 import 'package:injectable/injectable.dart';
 import 'package:vshop/core/error/failure.dart';
 import 'package:vshop/features/members/data/models/member_change_pin_response.dart';
@@ -45,8 +45,8 @@ class MemberUsecase {
     return memberRepository.getmemberProfile(memberId);
   }
 
-  Future<Either<Failure, MemberProfileUploadModel>> uploadImage(
-      CroppedFile file, String memberId) {
-    return memberRepository.uploadImage(file, memberId);
-  }
+  // Future<Either<Failure, MemberProfileUploadModel>> uploadImage(
+  //     CroppedFile file, String memberId) {
+  //   return memberRepository.uploadImage(file, memberId);
+  // }
 }

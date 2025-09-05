@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
+import 'package:http/http.dart' as http;
 
 abstract class NetworkConnection {
   Future<bool> get isConnected;
@@ -14,25 +15,30 @@ class NetworkConnectionImpl implements NetworkConnection {
   @override
   Future<bool> get isConnected => getConnection();
   Future<bool> getConnection() async {
-    bool _isConnect;
     var connectivityResult = await (Connectivity().checkConnectivity());
     debugPrint('connection result $connectivityResult');
+    // bool isConnected = await hasInternetConnection();
+    // if (!isConnected) {
+    //   debugPrint("No internet connection!");
+    // } else {
+    //   debugPrint("Internet is working!");
+    // }
+    bool hasNetwork = connectivityResult.any((result) =>
+        result == ConnectivityResult.mobile ||
+        result == ConnectivityResult.wifi ||
+        result == ConnectivityResult.ethernet);
+    return hasNetwork;
+  }
+}
 
-    if (connectivityResult == ConnectivityResult.mobile) {
-      // I am connected to a mobile network.
-
-      _isConnect = true;
-    } else if (connectivityResult == ConnectivityResult.wifi) {
-      // I am connected to a wifi network.
-
-      _isConnect = true;
-    } else if (connectivityResult == ConnectivityResult.ethernet) {
-      // I am connected to a wifi network.
-
-      _isConnect = true;
-    } else {
-      _isConnect = false;
-    }
-    return _isConnect;
+Future<bool> hasInternetConnection() async {
+  try {
+    final response = await http
+        .get(Uri.parse('https://www.google.com'))
+        .timeout(Duration(seconds: 5));
+    print("Response code: ${response.statusCode} $response");
+    return response.statusCode == 200;
+  } catch (e) {
+    return false;
   }
 }

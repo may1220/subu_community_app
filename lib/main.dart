@@ -51,8 +51,11 @@ Future<void> main() async {
 
   ///Bloc observer
   Bloc.observer = MyBlocObserver();
+
   HydratedBloc.storage = await HydratedStorage.build(
-    storageDirectory: HydratedStorageDirectory.web,
+    storageDirectory: kIsWeb
+        ? HydratedStorageDirectory.web
+        : HydratedStorageDirectory((await getTemporaryDirectory()).path),
   );
 
   ///Fix Url Path

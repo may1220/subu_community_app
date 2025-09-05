@@ -20,7 +20,7 @@ class MemberItem extends StatelessWidget {
     return InkWell(
       onTap: onPressed ??
           () => context.pushNamed(APP_PAGE.memberProfile.toName,
-              queryParameters: {'id': memberData.memberId}),
+              pathParameters: {'id': memberData.memberId}),
       child: VShopCustomPadding(
         verticle: 8,
         child: Row(children: [

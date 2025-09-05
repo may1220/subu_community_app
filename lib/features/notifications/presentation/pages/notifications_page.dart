@@ -123,9 +123,7 @@ class NotifiicationBody extends StatelessWidget {
                     return NotificationItem(
                       onTab: () {
                         context.goNamed(APP_PAGE.notificationDetail.toName,
-                            queryParameters: {
-                              'notificationId': notiList[index].id
-                            });
+                            pathParameters: {'notificationId': notiList[index].id});
                       },
                       notificationData: NotificationData(
                           id: notiList[index].id,

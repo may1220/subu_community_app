@@ -77,31 +77,31 @@ extension TypographyUtils on BuildContext {
       );
 
 //additional testing
-  TextStyle? get overline => textTheme.headlineLarge?.copyWith(
+  TextStyle? get overline => textTheme.headlineMedium?.copyWith(
         color: colors.onSurface,
       );
-  TextStyle? get caption => textTheme.bodyLarge?.copyWith(
+  TextStyle? get caption => textTheme.titleMedium?.copyWith(
         color: colors.onSurface,
       );
-  TextStyle? get headline1 => textTheme.bodyMedium?.copyWith(
+  TextStyle? get headline1 => textTheme.headlineLarge?.copyWith(
         color: colors.onSurface,
       );
-  TextStyle? get headline2 => textTheme.bodyMedium?.copyWith(
+  TextStyle? get headline2 => textTheme.headlineMedium?.copyWith(
         color: colors.onSurface,
       );
-  TextStyle? get headline3 => textTheme.bodySmall?.copyWith(
+  TextStyle? get headline3 => textTheme.headlineMedium?.copyWith(
         color: colors.onSurface,
       );
-  TextStyle? get headline4 => textTheme.bodySmall?.copyWith(
+  TextStyle? get headline4 => textTheme.headlineSmall?.copyWith(
         color: colors.onSurface,
       );
-  TextStyle? get headline5 => textTheme.bodySmall?.copyWith(
+  TextStyle? get headline5 => textTheme.headlineMedium?.copyWith(
         color: colors.onSurface,
       );
-  TextStyle? get headline6 => textTheme.bodySmall?.copyWith(
+  TextStyle? get headline6 => textTheme.headlineSmall?.copyWith(
         color: colors.onSurface,
       );
-  TextStyle? get subtitle1 => textTheme.titleLarge?.copyWith(
+  TextStyle? get subtitle1 => textTheme.titleMedium?.copyWith(
         color: colors.onSurface,
       );
   TextStyle? get subtitle2 => textTheme.titleMedium?.copyWith(

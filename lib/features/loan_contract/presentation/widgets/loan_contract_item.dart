@@ -28,10 +28,10 @@ class LoanContractItem extends StatelessWidget {
             onTap: () {
               if (loanContract.isClosed!) {
                 context.goNamed(APP_PAGE.closedLoanContractDetail.toName,
-                    queryParameters: {'loan_id': '${loanContract.id}'});
+                    pathParameters: {'loan_id': '${loanContract.id}'});
               } else {
                 context.goNamed(APP_PAGE.activeLoanContractDetail.toName,
-                    queryParameters: {'loan_id': '${loanContract.id}'});
+                    pathParameters: {'loan_id': '${loanContract.id}'});
               }
             },
             child: VShopCustomPadding(

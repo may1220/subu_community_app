@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:skeletons/skeletons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:vshop/core/extension/string_extension.dart';
 import 'package:vshop/core/utils/util.dart';
 
@@ -49,25 +49,17 @@ class DraftOrderWidget extends StatelessWidget {
           case Status.initial:
             return const SizedBox();
           case Status.loading:
-            return Center(
-                child: SkeletonListView(
-              scrollable: false,
-              itemCount: 15,
-              item: SkeletonListTile(
-                verticalSpacing: 12,
-                titleStyle: SkeletonLineStyle(
-                    height: 16,
-                    minLength: 200,
-                    randomLength: true,
-                    borderRadius: BorderRadius.circular(12)),
-                subtitleStyle: SkeletonLineStyle(
-                    height: 12,
-                    maxLength: 200,
-                    randomLength: true,
-                    borderRadius: BorderRadius.circular(12)),
-                hasSubtitle: true,
+            return Skeletonizer(
+              child: ListView.builder(
+                itemCount: 15,
+                itemBuilder: (context, index) {
+                  return const ListTile(
+                    title: Text('...........................'),
+                    subtitle: Text('...................'),
+                  );
+                },
               ),
-            ));
+            );
           case Status.success:
             return SmartRefresher(
                 enablePullDown: true,

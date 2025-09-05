@@ -6,13 +6,10 @@ buildscript {
     }
 
     dependencies {
-        //classpath 'com.android.tools.build:gradle:7.3.0'
-        classpath 'com.android.tools.build:gradle:8.0.2'
-        // START: FlutterFire Configuration
-        classpath 'com.google.gms:google-services:4.3.14'
-        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.9.5'
-        // END: FlutterFire Configuration
+        classpath 'com.android.tools.build:gradle:8.1.2'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath 'com.google.gms:google-services:4.4.0'
+        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.9.9'
     }
 }
 
@@ -23,22 +20,14 @@ allprojects {
     }
 }
 
-rootProject.buildDir = '../build'
-subprojects {
-    afterEvaluate {
-        tasks.matching { it.name.startsWith("test") }.all { task ->
-            task.enabled = false
-        }
-    }
-}
+rootProject.buildDir = "../build"
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
 subprojects {
-    project.evaluationDependsOn(':app')
+    project.evaluationDependsOn(":app")
 }
 
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
-

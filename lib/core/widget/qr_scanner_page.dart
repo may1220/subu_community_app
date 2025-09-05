@@ -90,7 +90,7 @@ class _QRScannerPageState extends State<QRScannerPage> {
                         } else {
                           context.pushReplacementNamed(
                               APP_PAGE.memberProfile.toName,
-                              queryParameters: {'id': result!.code!.trim()});
+                              pathParameters: {'id': result!.code!.trim()});
                         }
                       });
                     });

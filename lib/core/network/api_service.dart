@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:image_cropper/image_cropper.dart';
+// import 'package:image_cropper/image_cropper.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:retrofit/http.dart';
@@ -48,23 +48,45 @@ abstract class ApiService {
   @factoryMethod
   static ApiService create({@factoryParam String? baseUrl}) {
     String url = baseUrl ?? F.apiUrl;
-    final dio = Dio();
-    dio.options = BaseOptions(
+    print('API URL (initial): $url');
+
+    try {
+      final uri = Uri.parse(url);
+
+      // Detect loopback host (localhost/127.0.0.1)
+      final isLoopback = uri.host == 'localhost' || uri.host == '127.0.0.1';
+
+      if (!kIsWeb && Platform.isAndroid && isLoopback) {
+        // Use 10.0.2.2 for Android emulator, not hardcoded LAN IP
+        url = uri.replace(host: '192.168.88.66').toString();
+      }
+    } catch (e) {
+      print("⚠️ URL parse failed, using original: $e");
+    }
+
+    final dio = Dio(
+      BaseOptions(
+        baseUrl: url,
         receiveTimeout: const Duration(milliseconds: 15000),
-        connectTimeout: const Duration(milliseconds: 15000));
+        connectTimeout: const Duration(milliseconds: 15000),
+      ),
+    );
 
     dio.interceptors.addAll([
       getIt<AppendTokenInterceptor>(),
       if (kDebugMode)
         PrettyDioLogger(
-            requestHeader: true,
-            requestBody: true,
-            responseBody: true,
-            responseHeader: false,
-            error: true,
-            compact: true,
-            maxWidth: 90)
+          requestHeader: true,
+          requestBody: true,
+          responseBody: true,
+          responseHeader: false,
+          error: true,
+          compact: true,
+          maxWidth: 90,
+        ),
     ]);
+
+    print('API URL (final): $url');
     return ApiService(dio, baseUrl: url);
   }
 

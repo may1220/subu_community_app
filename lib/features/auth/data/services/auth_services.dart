@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/http.dart';
@@ -19,6 +21,18 @@ abstract class AuthApiService {
   factory AuthApiService(Dio dio, {String? baseUrl}) = _AuthApiService;
   @factoryMethod
   static AuthApiService create({@factoryParam String? baseUrl}) {
+    String url = baseUrl ?? F.apiUrl;
+    // Map loopback to Android emulator host when needed
+    try {
+      final uri = Uri.parse(url);
+      final isLoopback = uri.host == 'localhost' || uri.host == '127.0.0.1';
+      if (!kIsWeb && Platform.isAndroid && isLoopback) {
+        url = uri.replace(host: '192.168.88.66').toString();
+      }
+    } catch (_) {
+      // Keep original url if parsing fails
+    }
+
     final dio = Dio();
     dio.options = BaseOptions(
         receiveTimeout: const Duration(milliseconds: 15000),
@@ -35,7 +49,8 @@ abstract class AuthApiService {
             compact: true,
             maxWidth: 90)
     ]);
-    return AuthApiService(dio, baseUrl: baseUrl ?? F.apiUrl);
+    print('API URL: Auth Service ################### $url');
+    return AuthApiService(dio, baseUrl: url);
   }
 
   @Header("Content-Type:application/json")

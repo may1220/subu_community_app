@@ -29,7 +29,7 @@ class FundReceivedContractItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             onTap: () {
               context.goNamed(APP_PAGE.fundReceiveContractDetail.toName,
-                  queryParameters: {
+                  pathParameters: {
                     'fundReceived_id': fundReceivedContract.id.toString()
                   });
             },

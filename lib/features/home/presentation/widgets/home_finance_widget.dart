@@ -93,7 +93,7 @@ class HomeFinanceWidget extends StatelessWidget {
                 onTab: () {
                   if (loanContractId != null) {
                     context.goNamed(APP_PAGE.activeLoanContractDetail.toName,
-                        queryParameters: {'loan_id': '$loanContractId'});
+                        pathParameters: {'loan_id': '$loanContractId'});
                   }
                 },
                 context: context,
@@ -106,7 +106,7 @@ class HomeFinanceWidget extends StatelessWidget {
                 onTab: () {
                   if (loanContractId != null) {
                     context.goNamed(APP_PAGE.activeLoanContractDetail.toName,
-                        queryParameters: {'loan_id': '$loanContractId'});
+                        pathParameters: {'loan_id': '$loanContractId'});
                   }
                 },
                 context: context,

@@ -10,10 +10,6 @@
 .svn/
 migrate_working_dir/
 
-.env
-.env.development
-.env.staging
-
 # IntelliJ related
 *.iml
 *.ipr
@@ -31,18 +27,9 @@ migrate_working_dir/
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
-.packages
 .pub-cache/
 .pub/
 /build/
-android/app/src/dev/google-services.json
-android/app/src/prod/google-services.json
-android/app/src/staging/google-services.json
-android/app/src/main/google-services.json
-android/app/google-services.json
-
-ios/Runner/GoogleService-Info.plist
-firebase_options.dart
 
 # Symbolication related
 app.*.symbols
@@ -54,6 +41,3 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
-
-# FVM Version Cache
-.fvm/

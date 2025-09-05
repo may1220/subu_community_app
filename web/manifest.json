@@ -1,6 +1,6 @@
 {
-    "name": "vshop",
-    "short_name": "vshop",
+    "name": "committee_app_new",
+    "short_name": "committee_app_new",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

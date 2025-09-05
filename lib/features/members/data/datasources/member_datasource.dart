@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:image_cropper/image_cropper.dart';
+// import 'package:image_cropper/image_cropper.dart';
 import 'package:injectable/injectable.dart';
 import 'package:vshop/core/network/api_service.dart';
 import 'package:vshop/features/members/data/models/member_profile_upload_model.dart';
@@ -14,8 +14,8 @@ abstract class MemberDatasource {
       String committeeId, String memberId);
   Future<MemberChangePINResponse> changeMemberPIN(
       MemberChangePINRequest request, String memberId);
-  Future<MemberProfileUploadModel> uploadImage(
-      CroppedFile file, String memberId);
+  // Future<MemberProfileUploadModel> uploadImage(
+  //     CroppedFile file, String memberId);
 
   changeMemberPhone(MemberChangePhoneRequest requestModel, String memberId);
 }
@@ -50,12 +50,12 @@ class MemberDatasourceImpl implements MemberDatasource {
     return apiService.changeMemberPIN(memberId, request);
   }
 
-  @override
-  Future<MemberProfileUploadModel> uploadImage(
-      CroppedFile file, String memberId) {
-    var updateFile = File(file.path);
-    return apiService.profileImageEdit(file: updateFile, memberId: memberId);
-  }
+  // @override
+  // Future<MemberProfileUploadModel> uploadImage(
+  //     CroppedFile file, String memberId) {
+  //   var updateFile = File(file.path);
+  //   return apiService.profileImageEdit(file: updateFile, memberId: memberId);
+  // }
 
   @override
   changeMemberPhone(MemberChangePhoneRequest requestModel, String memberId) {
